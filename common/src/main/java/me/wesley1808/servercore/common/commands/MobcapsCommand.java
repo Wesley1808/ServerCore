@@ -6,7 +6,7 @@ import me.wesley1808.servercore.common.config.Config;
 import me.wesley1808.servercore.common.config.data.CommandConfig;
 import me.wesley1808.servercore.common.dynamic.DynamicSetting;
 import me.wesley1808.servercore.common.services.Formatter;
-import me.wesley1808.servercore.common.services.Permission;
+import me.wesley1808.servercore.common.services.ScPerms;
 import me.wesley1808.servercore.common.utils.Mobcaps;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
@@ -25,10 +25,10 @@ public class MobcapsCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         if (Config.get().commands().mobcapsCommandEnabled()) {
             dispatcher.register(literal("mobcaps")
-                    .requires(Permission.require(Permission.COMMAND_MOBCAPS))
+                    .requires(ScPerms.COMMAND_MOBCAPS.permissionCheck())
                     .executes(ctx -> mobcaps(ctx.getSource(), false))
                     .then(literal("global")
-                            .requires(Permission.require(Permission.COMMAND_MOBCAPS_GLOBAL))
+                            .requires(ScPerms.COMMAND_MOBCAPS_GLOBAL.permissionCheck())
                             .executes(ctx -> mobcaps(ctx.getSource(), true))
                     )
             );

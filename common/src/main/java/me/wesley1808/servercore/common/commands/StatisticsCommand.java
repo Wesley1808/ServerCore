@@ -7,7 +7,7 @@ import me.wesley1808.servercore.common.config.Config;
 import me.wesley1808.servercore.common.config.data.CommandConfig;
 import me.wesley1808.servercore.common.dynamic.DynamicManager;
 import me.wesley1808.servercore.common.services.Formatter;
-import me.wesley1808.servercore.common.services.Permission;
+import me.wesley1808.servercore.common.services.ScPerms;
 import me.wesley1808.servercore.common.utils.Util;
 import me.wesley1808.servercore.common.utils.statistics.GroupBy;
 import me.wesley1808.servercore.common.utils.statistics.StatisticType;
@@ -33,7 +33,7 @@ import java.util.Map;
 public class StatisticsCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        var statistics = Commands.literal("statistics").requires(Permission.require(Permission.COMMAND_STATISTICS));
+        var statistics = Commands.literal("statistics").requires(ScPerms.COMMAND_STATISTICS.permissionCheck());
         statistics.executes(ctx -> displayOverview(ctx.getSource()));
 
         for (StatisticType type : StatisticType.values()) {

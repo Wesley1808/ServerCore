@@ -9,7 +9,6 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 
 @Mod(ServerCore.MODID)
 public class ServerCoreNeoForge extends ServerCore {
@@ -36,10 +35,5 @@ public class ServerCoreNeoForge extends ServerCore {
     @SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent event) {
         Events.registerCommands(event.getDispatcher(), event.getBuildContext(), event.getCommandSelection());
-    }
-
-    @SubscribeEvent
-    public void handlePermissionNodesGather(PermissionGatherEvent.Nodes event) {
-        NeoForgePermissions.addNodes(event);
     }
 }

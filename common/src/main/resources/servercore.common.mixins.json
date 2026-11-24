@@ -56,7 +56,8 @@
     "optimizations.ticking.chunk.cache.ServerChunkCacheMixin",
     "optimizations.ticking.chunk.random.LevelChunkMixin",
     "optimizations.ticking.chunk.random.LiquidBlockMixin",
-    "optimizations.ticking.chunk.random.ServerLevelMixin"
+    "optimizations.ticking.chunk.random.ServerLevelMixin",
+    "permissions.LevelBasedPermissionSetMixin"
   ],
   "injectors": {
     "defaultRequire": 1

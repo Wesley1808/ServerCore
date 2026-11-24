@@ -8,7 +8,7 @@ import me.wesley1808.servercore.common.config.data.CommandConfig;
 import me.wesley1808.servercore.common.dynamic.DynamicManager;
 import me.wesley1808.servercore.common.dynamic.DynamicSetting;
 import me.wesley1808.servercore.common.services.Formatter;
-import me.wesley1808.servercore.common.services.Permission;
+import me.wesley1808.servercore.common.services.ScPerms;
 import me.wesley1808.servercore.common.services.platform.PlatformHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -21,33 +21,33 @@ public class ServerCoreCommand {
     private static final String VALUE = "value";
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        var node = Commands.literal("servercore").requires(Permission.require(Permission.COMMAND_ROOT));
+        var node = Commands.literal("servercore").requires(ScPerms.COMMAND_ROOT.permissionCheck());
 
         node.then(reloadConfig());
         node.then(settings());
 
         if (Config.get().commands().statusCommandEnabled()) {
             node.then(Commands.literal("status")
-                    .requires(Permission.require(Permission.COMMAND_STATUS))
+                    .requires(ScPerms.COMMAND_STATUS.permissionCheck())
                     .executes(ctx -> getStatus(ctx.getSource()))
             );
         }
 
         var commandNode = dispatcher.register(node);
         dispatcher.register(Commands.literal("sc")
-                .requires(Permission.require(Permission.COMMAND_ROOT))
+                .requires(ScPerms.COMMAND_ROOT.permissionCheck())
                 .redirect(commandNode)
         );
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> reloadConfig() {
         return Commands.literal("reload")
-                .requires(Permission.require(Permission.COMMAND_CONFIG))
+                .requires(ScPerms.COMMAND_CONFIG.permissionCheck())
                 .executes(ctx -> reload(ctx.getSource()));
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> settings() {
-        var settings = Commands.literal("settings").requires(Permission.require(Permission.COMMAND_SETTINGS));
+        var settings = Commands.literal("settings").requires(ScPerms.COMMAND_SETTINGS.permissionCheck());
         for (DynamicSetting setting : DynamicSetting.values()) {
             settings.then(Commands.literal(setting.name().toLowerCase())
                     .then(Commands.argument(VALUE, IntegerArgument.integer(setting.getLowerBound(), setting.getUpperBound()))
