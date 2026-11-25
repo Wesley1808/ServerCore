@@ -25,10 +25,10 @@ public class MobcapsCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         if (Config.get().commands().mobcapsCommandEnabled()) {
             dispatcher.register(literal("mobcaps")
-                    .requires(ScPerms.COMMAND_MOBCAPS.permissionCheck())
+                    .requires(ScPerms.require(ScPerms.COMMAND_MOBCAPS))
                     .executes(ctx -> mobcaps(ctx.getSource(), false))
                     .then(literal("global")
-                            .requires(ScPerms.COMMAND_MOBCAPS_GLOBAL.permissionCheck())
+                            .requires(ScPerms.require(ScPerms.COMMAND_MOBCAPS_GLOBAL))
                             .executes(ctx -> mobcaps(ctx.getSource(), true))
                     )
             );

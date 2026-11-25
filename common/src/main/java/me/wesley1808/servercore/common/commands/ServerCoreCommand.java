@@ -21,33 +21,33 @@ public class ServerCoreCommand {
     private static final String VALUE = "value";
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        var node = Commands.literal("servercore").requires(ScPerms.COMMAND_ROOT.permissionCheck());
+        var node = Commands.literal("servercore").requires(ScPerms.require(ScPerms.COMMAND_ROOT));
 
         node.then(reloadConfig());
         node.then(settings());
 
         if (Config.get().commands().statusCommandEnabled()) {
             node.then(Commands.literal("status")
-                    .requires(ScPerms.COMMAND_STATUS.permissionCheck())
+                    .requires(ScPerms.require(ScPerms.COMMAND_STATUS))
                     .executes(ctx -> getStatus(ctx.getSource()))
             );
         }
 
         var commandNode = dispatcher.register(node);
         dispatcher.register(Commands.literal("sc")
-                .requires(ScPerms.COMMAND_ROOT.permissionCheck())
+                .requires(ScPerms.require(ScPerms.COMMAND_ROOT))
                 .redirect(commandNode)
         );
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> reloadConfig() {
         return Commands.literal("reload")
-                .requires(ScPerms.COMMAND_CONFIG.permissionCheck())
+                .requires(ScPerms.require(ScPerms.COMMAND_CONFIG))
                 .executes(ctx -> reload(ctx.getSource()));
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> settings() {
-        var settings = Commands.literal("settings").requires(ScPerms.COMMAND_SETTINGS.permissionCheck());
+        var settings = Commands.literal("settings").requires(ScPerms.require(ScPerms.COMMAND_SETTINGS));
         for (DynamicSetting setting : DynamicSetting.values()) {
             settings.then(Commands.literal(setting.name().toLowerCase())
                     .then(Commands.argument(VALUE, IntegerArgument.integer(setting.getLowerBound(), setting.getUpperBound()))

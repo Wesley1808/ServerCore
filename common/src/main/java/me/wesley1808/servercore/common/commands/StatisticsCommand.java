@@ -33,7 +33,7 @@ import java.util.Map;
 public class StatisticsCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        var statistics = Commands.literal("statistics").requires(ScPerms.COMMAND_STATISTICS.permissionCheck());
+        var statistics = Commands.literal("statistics").requires(ScPerms.require(ScPerms.COMMAND_STATISTICS));
         statistics.executes(ctx -> displayOverview(ctx.getSource()));
 
         for (StatisticType type : StatisticType.values()) {
