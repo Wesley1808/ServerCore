@@ -46,17 +46,23 @@ public abstract class VillagerMixin extends AbstractVillager {
     )
     private boolean servercore$shouldTickBrain(Brain<Villager> brain, ServerLevel level, LivingEntity body) {
         FeatureConfig config = Config.get().features();
-        return !config.lobotomizeVillagers() || !this.servercore$isLobotomized() || this.tickCount % config.lobotomizedTickInterval() == 0 || this.isUnderWater();
+        return !this.servercore$isLobotomized(config) || this.tickCount % config.lobotomizedTickInterval() == 0 || this.isUnderWater();
     }
 
     @Unique
-    private boolean servercore$isLobotomized() {
+    private boolean servercore$isLobotomized(FeatureConfig config) {
         // Check half as often if not lobotomized for the last 3+ consecutive checks
         if (this.tickCount % (this.servercore$notLobotomizedCount > 3 ? 600 : 300) == 0) {
 
-            this.servercore$lobotomized = !this.entityTags().contains(EntityTags.EXCLUDE_FROM_LOBOTOMIZATION) && (
-                    this.isPassenger() || !this.servercore$canTravel()
-            );
+            if (this.entityTags().contains(EntityTags.LOBOTOMIZED)) {
+                // Villagers with the "lobotomized" tag will always be lobotomized.
+                this.servercore$lobotomized = true;
+            } else if (!config.lobotomizeVillagers() || this.entityTags().contains(EntityTags.EXCLUDE_FROM_LOBOTOMIZATION)) {
+                // Villagers must not get auto lobotomized if disabled in the config or excluded by tag.
+                this.servercore$lobotomized = false;
+            } else {
+                this.servercore$lobotomized = this.isPassenger() || !this.servercore$canTravel();
+            }
 
             if (this.servercore$lobotomized) {
                 this.servercore$notLobotomizedCount = 0;
