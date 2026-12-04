@@ -46,39 +46,30 @@ public interface ActivationRangeConfig {
     boolean useVerticalRange();
 
     @Order(4)
-    @ConfKey("skip-non-immune")
-    @DefaultBoolean(false)
-    @ConfComments({
-            "Skips 1/4th of entity ticks whilst not immune.",
-            "This affects entities that are within the activation range, but not immune (for example by falling or being in water)."
-    })
-    boolean skipNonImmune();
-
-    @Order(5)
     @ConfKey("villager-tick-panic")
     @DefaultBoolean(true)
     @ConfComments("Allows villagers to tick regardless of the activation range when panicking.")
     boolean villagerTickPanic();
 
-    @Order(6)
+    @Order(5)
     @ConfKey("villager-work-immunity-after")
     @DefaultInteger(20)
     @ConfComments("The time in seconds that a villager needs to be inactive for before obtaining work immunity (if it has work tasks).")
     int villagerWorkImmunityAfter();
 
-    @Order(7)
+    @Order(6)
     @ConfKey("villager-work-immunity-for")
     @DefaultInteger(20)
     @ConfComments("The amount of ticks an inactive villager will wake up for when it has work immunity.")
     int villagerWorkImmunityFor();
 
-    @Order(8)
+    @Order(7)
     @ConfKey("excluded-entity-types")
     @DefaultObject("defaultExcludedEntityTypes")
     @ConfComments("A list of entity types that should be excluded from activation range checks.")
     Set<EntityType<?>> excludedEntityTypes();
 
-    @Order(9)
+    @Order(8)
     @SubSection
     @ConfKey("default-activation-type")
     @ConfComments({
@@ -91,7 +82,7 @@ public interface ActivationRangeConfig {
     })
     ActivationType defaultActivationType();
 
-    @Order(10)
+    @Order(9)
     @ConfKey("custom-activation-types")
     @DefaultObject("defaultActivationTypes")
     @ConfComments({

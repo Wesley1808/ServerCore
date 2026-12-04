@@ -19,9 +19,15 @@ public abstract class TadpoleMixin extends AbstractFish {
     @Shadow
     protected abstract void setAge(int newAge);
 
+    @Shadow
+    public abstract boolean isAgeLocked();
+
     @Override
     public void servercore$inactiveTick() {
         super.servercore$inactiveTick();
-        this.setAge(this.age + 1);
+
+        if (!this.isAgeLocked()) {
+            this.setAge(this.age + 1);
+        }
     }
 }

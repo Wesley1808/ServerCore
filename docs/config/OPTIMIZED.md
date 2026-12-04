@@ -249,9 +249,6 @@ activation-range:
   # Enables vertical range checks. By default, activation ranges only work horizontally.
   # This can greatly improve performance on taller worlds, but might break a few very specific ai-based mobfarms.
   use-vertical-range: true
-  # Skips 1/4th of entity ticks whilst not immune.
-  # This affects entities that are within the activation range, but not immune (for example by falling or being in water).
-  skip-non-immune: true
   # Allows villagers to tick regardless of the activation range when panicking.
   villager-tick-panic: true
   # The time in seconds that a villager needs to be inactive for before obtaining work immunity (if it has work tasks).

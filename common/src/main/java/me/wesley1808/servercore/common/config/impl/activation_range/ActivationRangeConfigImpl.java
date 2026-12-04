@@ -14,7 +14,6 @@ public class ActivationRangeConfigImpl implements ActivationRangeConfig {
     private final boolean enabled;
     private final boolean tickNewEntities;
     private final boolean useVerticalRange;
-    private final boolean skipNonImmune;
     private final boolean villagerTickPanic;
     private final int villagerWorkImmunityAfter;
     private final int villagerWorkImmunityFor;
@@ -26,7 +25,6 @@ public class ActivationRangeConfigImpl implements ActivationRangeConfig {
         this.enabled = source.enabled();
         this.tickNewEntities = source.tickNewEntities();
         this.useVerticalRange = source.useVerticalRange();
-        this.skipNonImmune = source.skipNonImmune();
         this.villagerTickPanic = source.villagerTickPanic();
         this.villagerWorkImmunityAfter = source.villagerWorkImmunityAfter();
         this.villagerWorkImmunityFor = source.villagerWorkImmunityFor();
@@ -48,11 +46,6 @@ public class ActivationRangeConfigImpl implements ActivationRangeConfig {
     @Override
     public boolean useVerticalRange() {
         return this.useVerticalRange;
-    }
-
-    @Override
-    public boolean skipNonImmune() {
-        return this.skipNonImmune;
     }
 
     @Override

@@ -13,7 +13,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.bee.Bee;
@@ -33,10 +32,10 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.EyeOfEnder;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
+import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
-import net.minecraft.world.entity.projectile.hurtingprojectile.Fireball;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile;
 import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.level.entity.EntityTypeTest;
@@ -97,11 +96,11 @@ public class ActivationRange {
 
         return tickInterval == 0 || tickInterval == 1 || type.activationRange() <= 0
                || entity instanceof Player
-               || entity instanceof ThrowableItemProjectile
+               || entity instanceof ThrowableProjectile
+               || entity instanceof AbstractHurtingProjectile
                || entity instanceof EnderDragon
                || entity instanceof EnderDragonPart
                || entity instanceof WitherBoss
-               || entity instanceof Fireball
                || entity instanceof LightningBolt
                || entity instanceof PrimedTnt
                || entity instanceof EndCrystal
@@ -199,16 +198,16 @@ public class ActivationRange {
         if (entity instanceof ItemEntity || entity instanceof ExperienceOrb) {
             final Vec3 movement = entity.getDeltaMovement();
             if (Math.abs(movement.x) > MINIMUM_MOVEMENT || Math.abs(movement.z) > MINIMUM_MOVEMENT || movement.y > MINIMUM_MOVEMENT) {
-                return 20;
+                return 100;
             }
         }
 
-        if (!(entity instanceof AbstractArrow projectile)) {
-            if (!entity.onGround() && canBeImmunizedWhileFlying(entity)) {
-                return 10;
+        if (entity instanceof AbstractArrow arrow) {
+            if (!arrow.isInGround()) {
+                return 1;
             }
-        } else if (!projectile.isInGround()) {
-            return 1;
+        } else if (!entity.onGround() && canBeImmunizedWhileFlying(entity)) {
+            return 100;
         }
 
         // special cases.
@@ -218,7 +217,7 @@ public class ActivationRange {
             }
 
             if (living instanceof Mob mob) {
-                if (mob.getTarget() != null || mob.getBrain().hasMemoryValue(MemoryModuleType.ATTACK_TARGET)) {
+                if (mob.getTarget() != null) {
                     return 20;
                 }
 
@@ -232,7 +231,7 @@ public class ActivationRange {
                     if (config.villagerTickPanic()) {
                         for (Activity activity : VILLAGER_PANIC_IMMUNITIES) {
                             if (brain.isActive(activity)) {
-                                return 20 * 5;
+                                return 100;
                             }
                         }
                     }
@@ -314,17 +313,13 @@ public class ActivationRange {
             if (tickInterval > 0 && inactiveTicks % tickInterval == 0) {
                 return true;
             }
-            // Spigot - Add a little performance juice to active entities. Skip 1/4 if not immune.
-        } else if (config.skipNonImmune() && entity.servercore$getFullTickCount() % 4 == 0 && checkEntityImmunities(entity, currentTick, config) < 0) {
-            return false;
         }
-
         return active;
     }
 
     private static boolean shouldTick(Entity entity, ActivationRangeConfig config) {
         return !config.enabled() || entity.servercore$isExcluded() || entity.isOnPortalCooldown()
-               || (entity.portalProcess != null && entity.portalProcess.isInsidePortalThisTick()) // Entities in portals
+               || (entity.portalProcess != null && !entity.portalProcess.hasExpired()) // Entities in portals
                || (entity.tickCount < 200 && (entity.servercore$getActivationType() == config.defaultActivationType() || config.tickNewEntities())) // New entities
                || (entity instanceof Leashable leashable && leashable.getLeashData() != null && leashable.getLeashData().leashHolder instanceof Player) // Player leashed mobs
                || (entity instanceof LivingEntity living && living.hurtTime > 0); // Attacked mobs

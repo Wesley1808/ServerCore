@@ -33,9 +33,9 @@ public abstract class AgeableMobMixin extends PathfinderMob {
     public void servercore$inactiveTick() {
         super.servercore$inactiveTick();
 
-        if (this.isAlive() && this.canAgeUp()) {
-            final int age = this.getAge();
-            if (age < 0) {
+        if (this.isAlive()) {
+            int age = this.getAge();
+            if (this.canAgeUp()) {
                 this.setAge(age + 1);
             } else if (age > 0) {
                 this.setAge(age - 1);
