@@ -20,7 +20,7 @@ public class MapItemMixin {
             )
     )
     private LevelChunk servercore$onlyUpdateIfLoaded(Level level, int chunkX, int chunkZ) {
-        return (LevelChunk) ChunkManager.getChunkNow(level, chunkX, chunkZ);
+        return ChunkManager.getChunkNow(level, chunkX, chunkZ);
     }
 
     @Redirect(

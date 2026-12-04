@@ -37,7 +37,7 @@ public class BaseCommandBlockMixin {
     private void servercore$useCachedParseResults(Commands commands, CommandSourceStack sender, String command) {
         String cmd = command.startsWith("/") ? command.substring(1) : command;
         if (this.servercore$parsed == null) {
-            this.servercore$parsed = commands.parseBox().parse(command, ParseContext.of(sender));
+            this.servercore$parsed = commands.parseBox().parse(cmd, ParseContext.of(sender));
             Commands.performCommand(sender, this.servercore$parsed, cmd);
         } else {
             Commands.performCommand(sender, this.servercore$parsed, cmd);
