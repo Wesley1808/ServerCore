@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.6.0]
+
+### Added
+
+- Added support for 26.4
+- Added `lobotomized` entity tag to force lobotomize villagers (`/tag`) .
+
+### Changed
+
+- Due to vanilla command changes, permission checks were rewritten to use native vanilla permissions. Permission node checks might not work properly if your permission manager does not support this yet. LuckPerms Fabric supports it.
+
+### Fixed
+
+- Fixed inconsistencies in inactive tick behaviors for mob aging.
+
+### Removed
+
+- Removed the `fast-biome-lookups` optimization, as it is made redundant by vanilla changes.
+- Removed legacy `skip-non-immune` activation range config option. You should never want to turn this on in the first place, even Paper removes it.
+
 ## [1.5.21]
 
 ### Added
