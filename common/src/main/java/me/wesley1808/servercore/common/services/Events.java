@@ -4,7 +4,6 @@ import com.mojang.brigadier.CommandDispatcher;
 import me.wesley1808.servercore.common.commands.MobcapsCommand;
 import me.wesley1808.servercore.common.commands.ServerCoreCommand;
 import me.wesley1808.servercore.common.commands.StatisticsCommand;
-import me.wesley1808.servercore.common.config.Config;
 import me.wesley1808.servercore.common.dynamic.DynamicManager;
 import me.wesley1808.servercore.common.dynamic.DynamicSetting;
 import me.wesley1808.servercore.common.interfaces.IMinecraftServer;
@@ -20,9 +19,6 @@ public class Events {
     }
 
     public static void onServerStarted(MinecraftServer server) {
-        Config.enableValidation();
-        Config.reload();
-
         IMinecraftServer.onStarted(server);
     }
 

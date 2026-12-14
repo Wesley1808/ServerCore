@@ -107,7 +107,7 @@ public class ConfigManager<C extends Copyable> {
         }
 
         // Makes sure not to write temporarily invalid data to the config file.
-        if (Config.shouldValidate() && loadedData instanceof AuxiliaryKeys) {
+        if (loadedData instanceof AuxiliaryKeys) {
             // Update config with latest keys.
             try (FileChannel fileChannel = FileChannel.open(configPath, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)) {
                 this.factory.write(loadedData, fileChannel);

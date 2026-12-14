@@ -107,7 +107,19 @@ public class ActivationRange {
                || entity instanceof FireworkRocketEntity
                || entity instanceof EyeOfEnder
                || entity instanceof ThrownTrident
-               || Config.get().activationRange().excludedEntityTypes().contains(entity.getType());
+               || isExcludedInConfig(entity);
+    }
+
+    private static boolean isExcludedInConfig(Entity entity) {
+        MainConfig config = Config.getSafe();
+        if (config != null) {
+            for (EntityTypeTest<? super Entity, ?> matcher : config.activationRange().excludedEntityTypes()) {
+                if (matcher.tryCast(entity) != null) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**

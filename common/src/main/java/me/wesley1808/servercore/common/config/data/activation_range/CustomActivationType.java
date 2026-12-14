@@ -1,6 +1,5 @@
 package me.wesley1808.servercore.common.config.data.activation_range;
 
-import me.wesley1808.servercore.common.config.serialization.EntityTypeSerializer;
 import me.wesley1808.servercore.common.config.serialization.EntityTypeTestSerializer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.entity.EntityTypeTest;
@@ -11,7 +10,7 @@ import space.arim.dazzleconf.sorter.AnnotationBasedSorter.Order;
 
 import java.util.List;
 
-@ConfSerialisers({EntityTypeSerializer.class, EntityTypeTestSerializer.class})
+@ConfSerialisers(EntityTypeTestSerializer.class)
 public interface CustomActivationType extends ActivationType {
     @Order(0)
     @ConfKey("name")

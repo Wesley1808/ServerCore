@@ -1,12 +1,13 @@
 package me.wesley1808.servercore.common.config.data.activation_range;
 
 import com.google.common.collect.Lists;
-import com.google.common.collect.Sets;
+import me.wesley1808.servercore.common.activation_range.EntityTypeIdTest;
 import me.wesley1808.servercore.common.activation_range.EntityTypeTests;
 import me.wesley1808.servercore.common.config.impl.activation_range.CustomActivationTypeImpl;
-import me.wesley1808.servercore.common.config.serialization.EntityTypeSerializer;
-import net.minecraft.world.entity.EntityType;
+import me.wesley1808.servercore.common.config.serialization.EntityTypeTestSerializer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.level.entity.EntityTypeTest;
 import space.arim.dazzleconf.annote.ConfComments;
 import space.arim.dazzleconf.annote.ConfDefault.DefaultBoolean;
 import space.arim.dazzleconf.annote.ConfDefault.DefaultInteger;
@@ -17,9 +18,8 @@ import space.arim.dazzleconf.annote.SubSection;
 import space.arim.dazzleconf.sorter.AnnotationBasedSorter.Order;
 
 import java.util.List;
-import java.util.Set;
 
-@ConfSerialisers(EntityTypeSerializer.class)
+@ConfSerialisers(EntityTypeTestSerializer.class)
 public interface ActivationRangeConfig {
     @Order(1)
     @ConfKey("enabled")
@@ -66,8 +66,17 @@ public interface ActivationRangeConfig {
     @Order(7)
     @ConfKey("excluded-entity-types")
     @DefaultObject("defaultExcludedEntityTypes")
-    @ConfComments("A list of entity types that should be excluded from activation range checks.")
-    Set<EntityType<?>> excludedEntityTypes();
+    @ConfComments({
+            "A list of entity matchers to exclude entities from activation range checks.",
+            "► Entity matchers accept the following formats:",
+            "  - Entity type matching    |   Uses the entity type's identifier.  |  'minecraft:zombie' matches zombies, but for example not husks or drowned.",
+            "  - Typeof class matching   |   Uses the 'typeof:' prefix.          |  'typeof:monster' matches all monsters.",
+            "► Available typeof classes: mob, monster, raider, neutral, ambient, animal, water_animal, villager, projectile.",
+            "► Entity type matching supports wildcards at the end of the identifier path (namespace:path):",
+            "  - 'mod:*' can be used to match all entities from a mod.",
+            "  - 'minecraft:pig*' can be used to match `minecraft:pig`, `minecraft:piglin` and `minecraft:piglin_brute`."
+    })
+    List<EntityTypeTest<? super Entity, ?>> excludedEntityTypes();
 
     @Order(8)
     @SubSection
@@ -89,18 +98,16 @@ public interface ActivationRangeConfig {
             "A list of custom activation types.",
             "► name = The name of the activation type.",
             "► entity-matcher = A list of conditions to filter entities. Only one of these conditions needs to be met for an entity to match.",
-            "► If an entity matches multiple activation types, the one highest in the list will be used. The conditions accept the following formats:",
-            "  - Entity type matching    |   Uses the entity type's identifier.  |  'minecraft:zombie' matches zombies, but for example not husks or drowned.",
-            "  - Typeof class matching   |   Uses the 'typeof:' prefix.          |  'typeof:monster' matches all monsters.",
-            "► Available typeof classes: mob, monster, raider, neutral, ambient, animal, water_animal, villager, projectile."
+            "  - If an entity matches multiple activation types, the one highest in the list will be used. ",
+            "  - These conditions accept the same formats as excluded-entity-types."
     })
     List<@SubSection CustomActivationType> activationTypes();
 
-    static Set<EntityType<?>> defaultExcludedEntityTypes() {
-        return Sets.newHashSet(
-                EntityTypes.HOPPER_MINECART,
-                EntityTypes.WARDEN,
-                EntityTypes.GHAST
+    static List<EntityTypeIdTest> defaultExcludedEntityTypes() {
+        return Lists.newArrayList(
+                EntityTypeIdTest.of(EntityTypes.HOPPER_MINECART),
+                EntityTypeIdTest.of(EntityTypes.WARDEN),
+                EntityTypeIdTest.of(EntityTypes.GHAST)
         );
     }
 

@@ -1,14 +1,14 @@
 package me.wesley1808.servercore.common.config.impl.activation_range;
 
-import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import me.wesley1808.servercore.common.config.data.activation_range.ActivationRangeConfig;
 import me.wesley1808.servercore.common.config.data.activation_range.ActivationType;
 import me.wesley1808.servercore.common.config.data.activation_range.CustomActivationType;
 import me.wesley1808.servercore.common.utils.Util;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.entity.EntityTypeTest;
 
 import java.util.List;
-import java.util.Set;
 
 public class ActivationRangeConfigImpl implements ActivationRangeConfig {
     private final boolean enabled;
@@ -17,7 +17,7 @@ public class ActivationRangeConfigImpl implements ActivationRangeConfig {
     private final boolean villagerTickPanic;
     private final int villagerWorkImmunityAfter;
     private final int villagerWorkImmunityFor;
-    private final Set<EntityType<?>> excludedEntityTypes;
+    private final List<EntityTypeTest<? super Entity, ?>> excludedEntityTypes;
     private final ActivationType defaultActivationType;
     private final List<CustomActivationType> activationTypes;
 
@@ -28,7 +28,7 @@ public class ActivationRangeConfigImpl implements ActivationRangeConfig {
         this.villagerTickPanic = source.villagerTickPanic();
         this.villagerWorkImmunityAfter = source.villagerWorkImmunityAfter();
         this.villagerWorkImmunityFor = source.villagerWorkImmunityFor();
-        this.excludedEntityTypes = new ReferenceOpenHashSet<>(source.excludedEntityTypes());
+        this.excludedEntityTypes = new ObjectArrayList<>(source.excludedEntityTypes());
         this.defaultActivationType = new ActivationTypeImpl(source.defaultActivationType());
         this.activationTypes = Util.map(source.activationTypes(), CustomActivationTypeImpl::new);
     }
@@ -64,7 +64,7 @@ public class ActivationRangeConfigImpl implements ActivationRangeConfig {
     }
 
     @Override
-    public Set<EntityType<?>> excludedEntityTypes() {
+    public List<EntityTypeTest<? super Entity, ?>> excludedEntityTypes() {
         return this.excludedEntityTypes;
     }
 

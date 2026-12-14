@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.1]
+
+### Added
+
+- Added support for '*' wildcards in entity identifiers in the activation range config.
+
 ## [1.6.0]
 
 ### Added

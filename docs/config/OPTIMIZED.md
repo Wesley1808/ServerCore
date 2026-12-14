@@ -255,7 +255,14 @@ activation-range:
   villager-work-immunity-after: 20
   # The amount of ticks an inactive villager will wake up for when it has work immunity.
   villager-work-immunity-for: 20
-  # A list of entity types that should be excluded from activation range checks.
+  # A list of entity matchers to exclude entities from activation range checks.
+  # ► Entity matchers accept the following formats:
+  #   - Entity type matching    |   Uses the entity type's identifier.  |  'minecraft:zombie' matches zombies, but for example not husks or drowned.
+  #   - Typeof class matching   |   Uses the 'typeof:' prefix.          |  'typeof:monster' matches all monsters.
+  # ► Available typeof classes: mob, monster, raider, neutral, ambient, animal, water_animal, villager, projectile.
+  # ► Entity type matching supports wildcards at the end of the identifier path (namespace:path):
+  #   - 'mod:*' can be used to match all entities from a mod.
+  #   - 'minecraft:pig*' can be used to match `minecraft:pig`, `minecraft:piglin` and `minecraft:piglin_brute`.
   excluded-entity-types:
     - 'minecraft:warden'
     - 'minecraft:hopper_minecart'
@@ -276,10 +283,8 @@ activation-range:
   # A list of custom activation types.
   # ► name = The name of the activation type.
   # ► entity-matcher = A list of conditions to filter entities. Only one of these conditions needs to be met for an entity to match.
-  # ► If an entity matches multiple activation types, the one highest in the list will be used. The conditions accept the following formats:
-  #   - Entity type matching    |   Uses the entity type's identifier.  |  'minecraft:zombie' matches zombies, but for example not husks or drowned.
-  #   - Typeof class matching   |   Uses the 'typeof:' prefix.          |  'typeof:monster' matches all monsters.
-  # ► Available typeof classes: mob, monster, raider, neutral, ambient, animal, water_animal, flying_animal, villager, projectile.
+  #   - If an entity matches multiple activation types, the one highest in the list will be used. 
+  #   - These conditions accept the same formats as excluded-entity-types.
   custom-activation-types:
     - name: 'raider'
       activation-range: 48
