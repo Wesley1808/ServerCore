@@ -1,7 +1,6 @@
 package me.wesley1808.servercore.common.config.data.activation_range;
 
 import com.google.common.collect.Lists;
-import me.wesley1808.servercore.common.activation_range.EntityTypeIdTest;
 import me.wesley1808.servercore.common.activation_range.EntityTypeTests;
 import me.wesley1808.servercore.common.config.impl.activation_range.CustomActivationTypeImpl;
 import me.wesley1808.servercore.common.config.serialization.EntityTypeTestSerializer;
@@ -103,11 +102,11 @@ public interface ActivationRangeConfig {
     })
     List<@SubSection CustomActivationType> activationTypes();
 
-    static List<EntityTypeIdTest> defaultExcludedEntityTypes() {
+    static List<EntityTypeTest<? super Entity, ?>> defaultExcludedEntityTypes() {
         return Lists.newArrayList(
-                EntityTypeIdTest.of(EntityTypes.HOPPER_MINECART),
-                EntityTypeIdTest.of(EntityTypes.WARDEN),
-                EntityTypeIdTest.of(EntityTypes.GHAST)
+                EntityTypes.HOPPER_MINECART,
+                EntityTypes.WARDEN,
+                EntityTypes.GHAST
         );
     }
 

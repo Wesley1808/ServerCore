@@ -17,14 +17,6 @@ public final class EntityTypeIdTest implements EntityTypeTest<Entity, Entity> {
         this.wildcard = wildcard;
     }
 
-    public static EntityTypeIdTest of(EntityType<?> type) {
-        return of(EntityType.getKey(type));
-    }
-
-    public static EntityTypeIdTest of(Identifier id) {
-        return new EntityTypeIdTest(id, false);
-    }
-
     public String serialize() {
         String serialized = this.id.toString();
         if (this.wildcard) {
