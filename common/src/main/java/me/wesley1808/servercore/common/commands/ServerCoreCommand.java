@@ -21,7 +21,9 @@ public class ServerCoreCommand {
     private static final String VALUE = "value";
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        var node = Commands.literal("servercore").requires(ScPerms.require(ScPerms.COMMAND_ROOT));
+        var node = Commands.literal("servercore")
+                .requires(ScPerms.require(ScPerms.COMMAND_ROOT))
+                .executes(ctx -> showVersion(ctx.getSource()));
 
         node.then(reloadConfig());
         node.then(settings());
@@ -29,13 +31,14 @@ public class ServerCoreCommand {
         if (Config.get().commands().statusCommandEnabled()) {
             node.then(Commands.literal("status")
                     .requires(ScPerms.require(ScPerms.COMMAND_STATUS))
-                    .executes(ctx -> getStatus(ctx.getSource()))
+                    .executes(ctx -> showStatus(ctx.getSource()))
             );
         }
 
         var commandNode = dispatcher.register(node);
         dispatcher.register(Commands.literal("sc")
                 .requires(ScPerms.require(ScPerms.COMMAND_ROOT))
+                .executes(ctx -> showVersion(ctx.getSource()))
                 .redirect(commandNode)
         );
     }
@@ -63,7 +66,7 @@ public class ServerCoreCommand {
         DynamicManager manager = DynamicManager.getInstance(source.getServer());
         setting.set(value, manager);
 
-        source.sendSuccess(() -> Formatter.parse("<c:#secondary>%s <c:#primary>has been set to <c:#secondary>%s".formatted(
+        source.sendSuccess(() -> Formatter.parse("<#secondary>%s <#primary>has been set to <#secondary>%s".formatted(
                 setting.getFormattedName(), setting.getFormattedValue()
         ), source.getServer()), false);
 
@@ -81,23 +84,31 @@ public class ServerCoreCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    private static int getStatus(CommandSourceStack source) {
+    private static int showVersion(CommandSourceStack source) {
+        source.sendSuccess(
+                () -> Formatter.parse("<dark_gray>[<#tertiary>ServerCore</>]</> <#primary>Running version <#secondary>%s".formatted(PlatformHelper.getVersion()), source.getServer()),
+                false
+        );
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int showStatus(CommandSourceStack source) {
         CommandConfig config = Config.get().commands();
         source.sendSuccess(() -> {
             MutableComponent component = Component.empty();
-            Component title = Component.literal("ServerCore").withColor(config.tertiaryValue());
+            Component title = Component.literal("ServerCore").withColor(config.tertiaryColor());
             if (source.isPlayer()) {
-                Formatter.addLines(component, 14, config.primaryValue(), title);
+                Formatter.addLines(component, 14, config.primaryColor(), title);
             } else {
                 component.append(title);
             }
 
-            component.append(Formatter.parse("\n<dark_gray>» <c:#primary>Version: <c:#secondary>%s".formatted(
+            component.append(Formatter.parse("\n<dark_gray>» <#primary>Version: <#secondary>%s".formatted(
                     PlatformHelper.getVersion()
             ), source.getServer()));
 
             for (DynamicSetting setting : DynamicSetting.values()) {
-                component.append(Formatter.parse("\n<dark_gray>» <c:#primary>%s: <c:#secondary>%s".formatted(
+                component.append(Formatter.parse("\n<dark_gray>» <#primary>%s: <#secondary>%s".formatted(
                         setting.getFormattedName(), setting.getFormattedValue()
                 ), source.getServer()));
             }

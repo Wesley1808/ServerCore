@@ -43,12 +43,12 @@ public class MobcapsCommand {
         source.sendSuccess(() -> {
             MutableComponent component = Component.empty();
 
-            Component title = Formatter.parse("<c:#tertiary>%s Mobcaps <c:#primary>(<c:#tertiary>%s</c>)".formatted(
+            Component title = Formatter.parse("<#tertiary>%s Mobcaps <#primary>(<#tertiary>%s</>)".formatted(
                     isGlobal ? "Global" : "Local",
                     DynamicSetting.MOBCAP_PERCENTAGE.getFormattedValue()
             ), source.getServer());
 
-            Formatter.addLines(component, 16, config.primaryValue(), title);
+            Formatter.addLines(component, 16, config.primaryColor(), title);
 
             if (isGlobal) {
                 appendGlobalMobcaps(source, component);
@@ -97,6 +97,6 @@ public class MobcapsCommand {
     }
 
     private static Component formatCategory(MobCategory category, int count, int capacity, MinecraftServer server) {
-        return Formatter.parse("\n<dark_gray>» <c:#primary>%s:</c> <c:#secondary>%d</c> / <c:#secondary>%d".formatted(category.getName(), count, capacity), server);
+        return Formatter.parse("\n<dark_gray>» <#primary>%s:</> <#secondary>%d</> / <#secondary>%d".formatted(category.getName(), count, capacity), server);
     }
 }

@@ -6,6 +6,7 @@ import me.wesley1808.servercore.common.services.platform.PlatformHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.MinecraftServer;
 
 public class Formatter {
@@ -19,7 +20,7 @@ public class Formatter {
         );
     }
 
-    public static void addLines(MutableComponent out, int lineLength, int lineColor, Component component) {
+    public static void addLines(MutableComponent out, int lineLength, TextColor lineColor, Component component) {
         Component line = Component.literal(" ".repeat(lineLength))
                 .withStyle(ChatFormatting.STRIKETHROUGH)
                 .withColor(lineColor);

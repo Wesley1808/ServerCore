@@ -57,18 +57,6 @@ public interface CommandConfig {
         return this.tertiaryColor().serialize();
     }
 
-    default int primaryValue() {
-        return this.primaryColor().getValue();
-    }
-
-    default int secondaryValue() {
-        return this.secondaryColor().getValue();
-    }
-
-    default int tertiaryValue() {
-        return this.tertiaryColor().getValue();
-    }
-
     static TextColor defaultPrimaryColor() {
         return TextColor.fromLegacyFormat(ChatFormatting.DARK_AQUA);
     }

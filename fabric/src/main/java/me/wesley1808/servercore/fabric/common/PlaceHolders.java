@@ -6,6 +6,7 @@ import eu.pb4.placeholders.api.Placeholder;
 import eu.pb4.placeholders.api.PlaceholderResult;
 import eu.pb4.placeholders.api.Placeholders;
 import eu.pb4.placeholders.api.ServerPlaceholderContext;
+import me.wesley1808.servercore.common.ServerCore;
 import me.wesley1808.servercore.common.dynamic.DynamicSetting;
 import me.wesley1808.servercore.common.utils.statistics.Statistics;
 import net.minecraft.resources.Identifier;
@@ -83,6 +84,6 @@ public class PlaceHolders {
     }
 
     private static void register(String name, Placeholder.Handler<ServerPlaceholderContext, String> handler) {
-        Placeholders.registerServer(Identifier.fromNamespaceAndPath("servercore", name), handler);
+        Placeholders.registerServer(Identifier.fromNamespaceAndPath(ServerCore.MODID, name), handler);
     }
 }

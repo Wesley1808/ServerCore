@@ -10,7 +10,7 @@ public class StatisticEntry<T> implements Comparable<StatisticEntry<T>> {
     }
 
     public String formatValue() {
-        return String.format("<c:#secondary>%d</c>", this.count);
+        return String.format("<#secondary>%d</>", this.count);
     }
 
     @Override

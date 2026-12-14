@@ -20,7 +20,7 @@ public class EntityStatisticEntry extends StatisticEntry<Entity> {
     public String formatValue() {
         if (Config.get().activationRange().enabled()) {
             int percentage = Math.round(this.activeCount / (float) this.count * 100);
-            return String.format("<c:#secondary>%d</c> <dark_gray>|</dark_gray> <gray>Active: %d%%</gray>", this.count, percentage);
+            return String.format("<#secondary>%d</> <dark_gray>|</> <gray>Active: %d%%</>", this.count, percentage);
         } else {
             return super.formatValue();
         }
