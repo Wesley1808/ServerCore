@@ -29,6 +29,6 @@ side = "BOTH"
 [[dependencies.servercore]]
 modId = "neoforge"
 required = true
-versionRange = "[26.4.0.0-beta,)"
+versionRange = "[26.4.1.5-beta,)"
 ordering = "NONE"
 side = "BOTH"

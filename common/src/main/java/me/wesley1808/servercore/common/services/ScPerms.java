@@ -1,35 +1,37 @@
 package me.wesley1808.servercore.common.services;
 
-import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import me.wesley1808.servercore.common.ServerCore;
+import me.wesley1808.servercore.common.services.platform.PlatformHelper;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.permissions.*;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.server.permissions.PermissionLevel;
 
-import java.util.Map;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 public class ScPerms {
-    private static final Map<Permission, PermissionLevel> PERMISSION_FALLBACK = new Reference2ReferenceOpenHashMap<>();
-    public static final Permission COMMAND_ROOT = register("command.root", PermissionLevel.ALL);
-    public static final Permission COMMAND_STATUS = register("command.status", PermissionLevel.ALL);
-    public static final Permission COMMAND_MOBCAPS = register("command.mobcaps", PermissionLevel.ALL);
-    public static final Permission COMMAND_MOBCAPS_GLOBAL = register("command.mobcaps.global", PermissionLevel.ALL);
-    public static final Permission COMMAND_CONFIG = register("command.config", PermissionLevel.GAMEMASTERS);
-    public static final Permission COMMAND_SETTINGS = register("command.settings", PermissionLevel.GAMEMASTERS);
-    public static final Permission COMMAND_STATISTICS = register("command.statistics", PermissionLevel.GAMEMASTERS);
+    private static final List<PermNode> REGISTERED = new ObjectArrayList<>();
+    public static final PermNode COMMAND_ROOT = register("command.root", PermissionLevel.ALL);
+    public static final PermNode COMMAND_STATUS = register("command.status", PermissionLevel.ALL);
+    public static final PermNode COMMAND_MOBCAPS = register("command.mobcaps", PermissionLevel.ALL);
+    public static final PermNode COMMAND_MOBCAPS_GLOBAL = register("command.mobcaps.global", PermissionLevel.ALL);
+    public static final PermNode COMMAND_CONFIG = register("command.config", PermissionLevel.GAMEMASTERS);
+    public static final PermNode COMMAND_SETTINGS = register("command.settings", PermissionLevel.GAMEMASTERS);
+    public static final PermNode COMMAND_STATISTICS = register("command.statistics", PermissionLevel.GAMEMASTERS);
 
-    @Nullable
-    public static PermissionLevel getFallbackPermission(Permission permission) {
-        return PERMISSION_FALLBACK.get(permission);
+    public static Predicate<CommandSourceStack> require(PermNode node) {
+        return PlatformHelper.require(node);
     }
 
-    public static <S extends PermissionSetSupplier> PermissionProviderCheck<S> require(Permission permission) {
-        return new PermissionProviderCheck<>(new PermissionCheck.Require(permission));
+    public static void visitPermissions(Consumer<PermNode> consumer) {
+        REGISTERED.forEach(consumer);
     }
 
-    private static Permission register(String name, PermissionLevel fallback) {
-        Permission permission = Permission.Atom.create(Identifier.fromNamespaceAndPath(ServerCore.MODID, name));
-        PERMISSION_FALLBACK.put(permission, fallback);
+    private static PermNode register(String name, PermissionLevel fallback) {
+        PermNode permission = new PermNode(Identifier.fromNamespaceAndPath(ServerCore.MODID, name), fallback);
+        REGISTERED.add(permission);
         return permission;
     }
 }

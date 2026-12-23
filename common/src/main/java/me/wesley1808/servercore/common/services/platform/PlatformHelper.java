@@ -1,12 +1,15 @@
 package me.wesley1808.servercore.common.services.platform;
 
 import me.wesley1808.servercore.common.ServerCore;
+import me.wesley1808.servercore.common.services.PermNode;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 
 import java.nio.file.Path;
 import java.util.Optional;
 import java.util.ServiceLoader;
+import java.util.function.Predicate;
 
 public final class PlatformHelper {
     private static final ModPlatform MOD_PLATFORM = PlatformHelper.load(ModPlatform.class);
@@ -34,6 +37,10 @@ public final class PlatformHelper {
 
     public static Component parseText(MinecraftServer server, String input) {
         return minecraftPlatform.parseText(server, input);
+    }
+
+    public static Predicate<CommandSourceStack> require(PermNode node) {
+        return minecraftPlatform.require(node);
     }
 
     private static <T> T load(Class<T> clazz) {

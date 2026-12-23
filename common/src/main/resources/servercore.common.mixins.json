@@ -54,8 +54,7 @@
     "optimizations.sync_loads.RemoveBlockGoalMixin",
     "optimizations.sync_loads.SleepInBedMixin",
     "optimizations.ticking.chunk.cache.ServerChunkCacheMixin",
-    "optimizations.ticking.chunk.random.LiquidBlockMixin",
-    "permissions.LevelBasedPermissionSetMixin"
+    "optimizations.ticking.chunk.random.LiquidBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1
