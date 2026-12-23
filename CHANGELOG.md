@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.6.2]
+
+### Added
+
+- Added back support for neoforge's permission api
+
+## Fixed
+
+- Command text formatting on neoforge (introduced in 1.6.1)
+
 ## [1.6.1]
 
 ### Added
