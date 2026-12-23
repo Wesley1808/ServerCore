@@ -66,7 +66,7 @@ public class ServerCoreCommand {
         DynamicManager manager = DynamicManager.getInstance(source.getServer());
         setting.set(value, manager);
 
-        source.sendSuccess(() -> Formatter.parse("<#secondary>%s <#primary>has been set to <#secondary>%s".formatted(
+        source.sendSuccess(() -> Formatter.parse("<c:#secondary>%s <c:#primary>has been set to <c:#secondary>%s".formatted(
                 setting.getFormattedName(), setting.getFormattedValue()
         ), source.getServer()), false);
 
@@ -86,7 +86,7 @@ public class ServerCoreCommand {
 
     private static int showVersion(CommandSourceStack source) {
         source.sendSuccess(
-                () -> Formatter.parse("<dark_gray>[<#tertiary>ServerCore</>]</> <#primary>Running version <#secondary>%s".formatted(PlatformHelper.getVersion()), source.getServer()),
+                () -> Formatter.parse("<dark_gray>[<c:#tertiary>ServerCore</c>]</dark_gray> <c:#primary>Running version <c:#secondary>%s".formatted(PlatformHelper.getVersion()), source.getServer()),
                 false
         );
         return Command.SINGLE_SUCCESS;
@@ -103,12 +103,12 @@ public class ServerCoreCommand {
                 component.append(title);
             }
 
-            component.append(Formatter.parse("\n<dark_gray>» <#primary>Version: <#secondary>%s".formatted(
+            component.append(Formatter.parse("\n<dark_gray>» <c:#primary>Version: <c:#secondary>%s".formatted(
                     PlatformHelper.getVersion()
             ), source.getServer()));
 
             for (DynamicSetting setting : DynamicSetting.values()) {
-                component.append(Formatter.parse("\n<dark_gray>» <#primary>%s: <#secondary>%s".formatted(
+                component.append(Formatter.parse("\n<dark_gray>» <c:#primary>%s: <c:#secondary>%s".formatted(
                         setting.getFormattedName(), setting.getFormattedValue()
                 ), source.getServer()));
             }

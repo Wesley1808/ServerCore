@@ -83,19 +83,19 @@ public class StatisticsCommand {
 
             final double mspt = DynamicManager.getInstance(source.getServer()).getAverageTickTime();
             final double tps = mspt != 0 ? Math.min((1000 / mspt), 20) : 20;
-            component.append(Formatter.parse("\n<dark_gray>» <#primary>TPS: <#secondary>%.2f</> - MSPT: <#secondary>%.2f".formatted(
+            component.append(Formatter.parse("\n<dark_gray>» <c:#primary>TPS: <c:#secondary>%.2f</c> - MSPT: <c:#secondary>%.2f".formatted(
                     tps, mspt
             ), source.getServer()));
 
-            component.append(Formatter.parse("\n<dark_gray>» <#primary>Total chunk count: <#secondary>%d".formatted(
+            component.append(Formatter.parse("\n<dark_gray>» <c:#primary>Total chunk count: <c:#secondary>%d".formatted(
                     statistics.getChunkCount(ChunkStatus.FULL)
             ), source.getServer()));
 
-            component.append(Formatter.parse("\n<dark_gray>» <#primary>Total entity count: <#secondary>%d".formatted(
+            component.append(Formatter.parse("\n<dark_gray>» <c:#primary>Total entity count: <c:#secondary>%d".formatted(
                     statistics.getAllEntities().size()
             ), source.getServer()));
 
-            component.append(Formatter.parse("\n<dark_gray>» <#primary>Total block entity count: <#secondary>%d".formatted(
+            component.append(Formatter.parse("\n<dark_gray>» <c:#primary>Total block entity count: <c:#secondary>%d".formatted(
                     statistics.getAllBlockEntities().size()
             ), source.getServer()));
 
@@ -179,7 +179,7 @@ public class StatisticsCommand {
     private static <T> Component createEntry(CommandSourceStack source, Map.Entry<String, StatisticEntry<T>> entry, int index, StatisticType type, GroupBy groupBy) {
         MutableComponent component = Component.empty();
 
-        component.append(Formatter.parse("\n<#secondary>%d. <#primary>%s %s".formatted(
+        component.append(Formatter.parse("\n<c:#secondary>%d. <c:#primary>%s %s".formatted(
                 index, entry.getKey(), entry.getValue().formatValue()
         ), source.getServer()));
 
@@ -198,11 +198,11 @@ public class StatisticsCommand {
         Component title;
 
         if (player == null) {
-            title = Formatter.parse("<#primary><#tertiary>%s</> by <#tertiary>%s".formatted(
+            title = Formatter.parse("<c:#primary><c:#tertiary>%s</c> by <c:#tertiary>%s".formatted(
                     type.getName(), groupBy.getName()
             ), source.getServer());
         } else {
-            title = Formatter.parse("<#primary><#tertiary>%s</> for <#tertiary>%s".formatted(
+            title = Formatter.parse("<c:#primary><c:#tertiary>%s</c> for <c:#tertiary>%s".formatted(
                     type.getName(), player.getScoreboardName()
             ), source.getServer());
         }
@@ -233,7 +233,7 @@ public class StatisticsCommand {
         )));
 
         footer.append(prevPage);
-        footer.append(Formatter.parse(" <#primary>Page <#tertiary>%d</> of <#tertiary>%d ".formatted(
+        footer.append(Formatter.parse(" <c:#primary>Page <c:#tertiary>%d</c> of <c:#tertiary>%d ".formatted(
                 page, pageCount
         ), source.getServer()));
         footer.append(nextPage);

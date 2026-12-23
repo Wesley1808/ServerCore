@@ -14,7 +14,6 @@ import java.util.function.Predicate;
 public class FabricMinecraftPlatform implements MinecraftPlatform {
     private final NodeParser parser = NodeParser.builder()
             .simplifiedTextFormat()
-            .quickText()
             .build();
 
     @Override
