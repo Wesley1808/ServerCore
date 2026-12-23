@@ -6,7 +6,7 @@
 
 - Added back support for neoforge's permission api
 
-## Fixed
+### Fixed
 
 - Command text formatting on neoforge (introduced in 1.6.1)
 
